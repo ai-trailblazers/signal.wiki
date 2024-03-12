@@ -1,5 +1,5 @@
 # Introduction
-This report evaluates the feasibility and strategic implications of utilizing LangChain in conjunction with OpenAI for the development of a Retrieval-Augmented Generation (RAG) system, in comparison to assembling a bespoke tech stack. Given the project's aim to demonstrate RAG capabilities and the impending presentation deadline on April 22, this analysis is crucial for informed decision-making and project planning.
+This report evaluates the feasibility and strategic implications of utilizing LangChain in conjunction with OpenAI for the development of a Retrieval-Augmented Generation (RAG) system, in comparison to assembling a bespoke tech stack. Given the project's aim to demonstrate RAG capabilities and the impending presentation deadline on April 26, this analysis is crucial for informed decision-making and project planning.
 
 # Evaluation Criteria
 - Feasibility and ease of integration
