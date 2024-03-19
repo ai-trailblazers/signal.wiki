@@ -10,7 +10,7 @@ The system comprises the following key modules:
 - **Orchestrator**: Coordinates between different modules, ensuring smooth data flow and processing.
 
 #### 2.1.1 Architectural Diagram
-[Insert diagram here]
+![signal_system_architecture](https://github.com/ai-trailblazers/signal/assets/31381226/06d96ac5-155c-490a-89d7-31bec0e5d5eb)
 
 ### 2.2 Module Descriptions
 #### 2.2.1 Slack Integration Module
