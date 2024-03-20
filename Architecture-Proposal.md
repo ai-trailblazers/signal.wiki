@@ -7,7 +7,7 @@ The system comprises the following key modules:
 - **Slack Integration Module**: Handles communication and interactions with Slack.
 - **Jira Integration Module**: Manages interactions with Jira for project updates and ticket management.
 - **AI Engine**: Utilizes LangChain and OpenAI to provide intelligent automation and responses.
-- **Orchestrator**: Coordinates between different modules, ensuring smooth data flow and processing.
+- **Agent**: Coordinates between different modules, ensuring smooth data flow and processing.
 
 #### 2.1.1 Architectural Diagram
 ![signal_system_architecture](https://github.com/ai-trailblazers/signal/assets/31381226/3cb37cd0-7e2f-4d20-9348-504e8311ed9a)
@@ -16,22 +16,30 @@ The system comprises the following key modules:
 #### 2.2.1 Slack Integration Module
 **Responsibilities**:
 - Receive and send messages to/from Slack.
-- Process commands or messages that require AI engine consultation.
+- Pass messages to the Core Engine.
+- Confirm sending of project status with the user before sending a message to the boss.
 
 #### 2.2.2 Jira Integration Module
 **Responsibilities**:
-- Update and retrieve information from Jira.
-- Automate ticket management based on AI engine insights.
+- Search Jira for a specific project owned by a specific user (based on config).
+- Retrieve project details ([exact details TBD](https://github.com/ai-trailblazers/signal/issues/10)).
 
-#### 2.2.3 AI Engine
-**Responsibilities**:
-- Process natural language queries and commands.
-- Provide intelligent responses and actions for Slack and Jira integration modules.
 
-#### 2.2.4 Orchestrator
+#### RAG Integration Module
+- Retrieve sample project status updates to mimic user's voice
+
+#### 2.2.3 Core Engine
 **Responsibilities**:
-- Coordinate interactions between Slack, Jira, and AI Engine modules.
+- Filter messages from unmonitored users based on config.
 - Manage error handling and module dependencies.
+
+#### 2.2.4 AI Agent
+**Responsibilities**:
+- Identifying boss status requests via Slack tool
+- Pulling current project statuses via Jira took
+- Retrieving sample project status updates from RAG pipeline
+- Sending status updates to the boss via Slack tool
+
 
 ## 3. Pseudocode
 ### 3.1 Slack Integration Module
@@ -85,6 +93,14 @@ class Orchestrator:
         # Code to manage the flow between modules
         pass
 ```
+
+## JSON Configuration Details
+- Boss' account name in Slack
+- Project sample source files
+- Slack Bot ID
+- Jira Instance ID / Url / something
+- VectorDB details
+- OpenAI keys
 
 ## 4. Conclusion
 The documented architecture and pseudocode provide a foundational understanding of the Signal project's system design. Each team member is encouraged to review these documents thoroughly to ensure alignment and clarity on the project's direction and implementation strategy. Moving forward, the team will collaboratively refine these documents and commit to the proposed architecture and coding approach.
