@@ -45,54 +45,77 @@ The system comprises the following key modules:
 ### 3.1 Slack Integration Module
 ```
 class SlackIntegration:
-    def __init__(self, ai_engine):
-        self.ai_engine = ai_engine
+    def __init__(self, core_engine):
+        self.core_engine = core_engine
 
     def listen_for_messages(self):
         # Code to listen for incoming messages from Slack
         pass
 
     def process_message(self, message):
-        # Code to process the message
-        # Determine if it needs to consult the AI engine
+        # Code to process the message and determine if it needs to consult the Core Engine
         pass
 
-    def send_message(self, message):
-        # Code to send a message to Slack
+    def send_confirmation(self, message):
+        # Code to send a confirmation message to the user before sending critical updates
         pass
 ```
 ### 3.2 Jira Integration Module
 ```
 class JiraIntegration:
-    def __init__(self, ai_engine):
-        self.ai_engine = ai_engine
+    def __init__(self, core_engine):
+        self.core_engine = core_engine
 
-    def update_ticket(self, ticket_id, updates):
-        # Code to update a Jira ticket
+    def search_project(self, user_id, project_id):
+        # Code to search for a specific project owned by a specific user
         pass
 
-    def retrieve_ticket_info(self, ticket_id):
-        # Code to retrieve information about a Jira ticket
+    def retrieve_project_details(self, project_id):
+        # Code to retrieve details about a specific project
         pass
 ```
-### 3.3 AI Engine
+### 3.3 RAG Integration Module
 ```
-class AIEngine:
-    def process_query(self, query):
-        # Code to process the query using LangChain and OpenAI
+class RAGIntegration:
+    def __init__(self, core_engine):
+        self.core_engine = core_engine
+
+    def retrieve_sample_updates(self):
+        # Code to retrieve sample project status updates to mimic user's voice
         pass
 ```
-### 3.4 Orchestrator
+### 3.4 Core Engine
 ```
-class Orchestrator:
-    def __init__(self, slack_integration, jira_integration):
+class CoreEngine:
+    def __init__(self, slack_integration, jira_integration, rag_integration):
         self.slack_integration = slack_integration
         self.jira_integration = jira_integration
+        self.rag_integration = rag_integration
 
-    def orchestrate(self):
-        # Code to manage the flow between modules
+    def filter_messages(self, message):
+        # Code to filter messages from unmonitored users
+        pass
+
+    def handle_errors(self):
+        # Code to manage error handling across modules
         pass
 ```
+### 3.5 AI Engine
+class AIAgent:
+    def __init__(self, core_engine):
+        self.core_engine = core_engine
+
+    def identify_boss_requests(self, message):
+        # Code to identify boss status requests via Slack tool
+        pass
+
+    def pull_project_statuses(self):
+        # Code to pull current project statuses via Jira tool
+        pass
+
+    def send_status_updates(self, message):
+        # Code to send status updates to the boss via Slack tool
+        pass
 
 ## JSON Configuration Details
 - Boss' account name in Slack
