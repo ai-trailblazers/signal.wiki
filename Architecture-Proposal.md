@@ -10,7 +10,7 @@ The system comprises the following key modules:
 - **Agent**: Coordinates between different modules, ensuring smooth data flow and processing.
 
 #### 2.1.1 Architectural Diagram
-![signal_system_architecture](https://github.com/ai-trailblazers/signal/assets/31381226/3cb37cd0-7e2f-4d20-9348-504e8311ed9a)
+![signal_system_architecture](https://github.com/ai-trailblazers/signal/assets/31381226/47b8a273-9d31-46b4-9713-af22aaf05484)
 
 ### 2.2 Module Descriptions
 #### 2.2.1 Slack Integration Module
